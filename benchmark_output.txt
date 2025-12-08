@@ -1,0 +1,70 @@
+================================================================================
+PART (b): Benchmarks with 5 warmup steps
+================================================================================
+
+Benchmarking small model...
+
+Benchmarking medium model...
+
+Benchmarking large model...
+
+================================================================================
+Results with 5 warmup steps:
+================================================================================
+model_size  vocab_size  batch_size  context_length  warmup_steps  measurement_steps             mode  mean_time_s  std_time_s  num_params
+     small       10000           4             512             5                 10          forward     0.023719    0.000071   120945408
+     small       10000           4             512             5                 10 forward+backward     0.078684    0.000360   120945408
+    medium       10000           4             512             5                 10          forward     0.074552    0.000720   412943360
+    medium       10000           4             512             5                 10 forward+backward     0.229579    0.001439   412943360
+     large       10000           4             512             5                 10          forward     0.165272    0.001158   956611840
+     large       10000           4             512             5                 10 forward+backward     0.503433    0.001505   956611840
+
+================================================================================
+SUMMARY TABLE FOR PART (b)
+================================================================================
+Model Size Forward Pass (s) Backward Pass (s) Parameters (M)
+     small  0.0237 ± 0.0001   0.0787 ± 0.0004          120.9
+    medium  0.0746 ± 0.0007   0.2296 ± 0.0014          412.9
+     large  0.1653 ± 0.0012   0.5034 ± 0.0015          956.6
+
+================================================================================
+PART (c): Benchmarks WITHOUT warmup steps
+================================================================================
+
+Benchmarking small model...
+
+Benchmarking medium model...
+
+Benchmarking large model...
+
+================================================================================
+Results with 0 warmup steps:
+================================================================================
+model_size  vocab_size  batch_size  context_length  warmup_steps  measurement_steps             mode  mean_time_s  std_time_s  num_params
+     small       10000           4             512             0                 10          forward     0.023716    0.000298   120945408
+     small       10000           4             512             0                 10 forward+backward     0.078292    0.001237   120945408
+    medium       10000           4             512             0                 10          forward     0.075200    0.001814   412943360
+    medium       10000           4             512             0                 10 forward+backward     0.229115    0.003007   412943360
+     large       10000           4             512             0                 10          forward     0.166375    0.002139   956611840
+     large       10000           4             512             0                 10 forward+backward     0.503960    0.002367   956611840
+
+================================================================================
+PART (c): Additional benchmarks with 1 and 2 warmup steps (small model)
+================================================================================
+
+Benchmarking small model with 1 warmup step...
+
+Benchmarking small model with 2 warmup steps...
+
+================================================================================
+WARMUP COMPARISON (Small Model)
+================================================================================
+ Warmup Steps Forward Pass (s) Backward Pass (s)
+            0  0.0237 ± 0.0003   0.0783 ± 0.0012
+            1  0.0236 ± 0.0001   0.0787 ± 0.0009
+            2  0.0236 ± 0.0001   0.0794 ± 0.0004
+            5  0.0237 ± 0.0001   0.0787 ± 0.0004
+
+================================================================================
+ALL BENCHMARKS COMPLETE!
+================================================================================
